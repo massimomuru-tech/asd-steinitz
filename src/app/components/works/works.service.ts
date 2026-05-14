@@ -17,7 +17,7 @@ export class WorksService {
   // File → Condividi → Pubblica sul web → Formato CSV
   // Le colonne del foglio devono essere: title, year, technique, dimensions, category, image
   // Per le immagini, inserisci l'ID del file Google Drive nella colonna "image"
-  private csvUrl = 'https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/pub?output=csv';
+  private csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRtZfkSz-iVRPyL88PSUW7WWKO3NDsxdVgchD0E6KH1eBQxAHJDQlnGOf5HQ3K3jK68gKadOUQqI45U/pub?output=csv';
 
   constructor(private http: HttpClient) {}
 
@@ -40,14 +40,14 @@ export class WorksService {
         row[header] = (values[i] ?? '').trim();
       });
 
-      const imageId = row['image'] ?? '';
+      const imageId = (row['image'] ?? '').trim();
       return {
         title: row['title'] ?? '',
         year: parseInt(row['year'], 10) || 0,
         technique: row['technique'] ?? '',
         dimensions: row['dimensions'] ?? '',
         category: row['category'] ?? '',
-        image: imageId ? `https://drive.google.com/thumbnail?id=${imageId}&sz=w1000` : '',
+        image: imageId ? `https://drive.google.com/thumbnail?id=${imageId}&sz=w1000` : ''
       };
     });
   }
