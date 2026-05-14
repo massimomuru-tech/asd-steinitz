@@ -1,0 +1,30 @@
+<section class="works-hero">
+  <h1>Opere</h1>
+</section>
+
+<section class="works-content">
+  <div class="filter-bar">
+    @for (cat of categories; track cat) {
+      <button
+        [class.active]="activeCategory === cat"
+        (click)="activeCategory = cat">
+        {{ cat }}
+      </button>
+    }
+  </div>
+
+  <div class="works-grid">
+    @for (work of filteredWorks; track work.title) {
+      <div class="work-item">
+        <div class="work-image">
+          <img [src]="work.image" [alt]="work.title">
+        </div>
+        <div class="work-info">
+          <h3>{{ work.title }}</h3>
+          <p>{{ work.year }} — {{ work.technique }}</p>
+          <p class="dimensions">{{ work.dimensions }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

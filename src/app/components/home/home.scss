@@ -1,0 +1,146 @@
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, #f5f0ea 0%, #faf9f7 100%);
+  padding: 2rem;
+
+  .hero-content {
+    max-width: 600px;
+  }
+
+  .hero-title {
+    font-size: 4.5rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    color: #2a2a2a;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: #888;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.9rem;
+    color: #aaa;
+    letter-spacing: 0.1em;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    border: 1px solid #2a2a2a;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+
+    &:hover {
+      background: #2a2a2a;
+      color: #fff;
+    }
+  }
+}
+
+.intro {
+  padding: 6rem 2rem;
+  text-align: center;
+
+  .intro-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .intro-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+}
+
+.text-link {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: #888;
+  transition: color 0.3s;
+  border-bottom: 1px solid transparent;
+
+  &:hover {
+    color: #2a2a2a;
+    border-bottom-color: #2a2a2a;
+  }
+}
+
+.featured {
+  padding: 4rem 2rem 6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: 0.04em;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.featured-item {
+  .placeholder-img {
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+
+    span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  .caption {
+    font-size: 0.85rem;
+    color: #888;
+  }
+}
+
+.center-link {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .hero .hero-title {
+    font-size: 3rem;
+  }
+
+  .featured-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+  }
+}

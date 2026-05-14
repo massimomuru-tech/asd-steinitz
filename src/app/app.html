@@ -1,0 +1,23 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a routerLink="/" class="site-logo">Marta Mancini</a>
+    <button class="menu-toggle" (click)="menuOpen = !menuOpen" [class.open]="menuOpen">
+      <span></span><span></span><span></span>
+    </button>
+    <nav [class.open]="menuOpen" (click)="menuOpen = false">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/biografia" routerLinkActive="active">Biografia</a>
+      <a routerLink="/opere" routerLinkActive="active">Opere</a>
+      <a routerLink="/mostre" routerLinkActive="active">Mostre</a>
+      <a routerLink="/contatti" routerLinkActive="active">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Marta Mancini. Tutti i diritti riservati.</p>
+</footer>

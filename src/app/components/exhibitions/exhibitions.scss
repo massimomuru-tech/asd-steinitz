@@ -1,0 +1,130 @@
+.exhibitions-hero {
+  padding: 6rem 2rem 3rem;
+  text-align: center;
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+  }
+}
+
+.exhibitions-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 120px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 100px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #ddd;
+  }
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 3rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c9b99a;
+    border: 2px solid #faf9f7;
+  }
+}
+
+.timeline-year {
+  position: absolute;
+  left: -120px;
+  top: 0;
+  width: 80px;
+  text-align: right;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: #aaa;
+}
+
+.timeline-card {
+  background: #fff;
+  padding: 1.8rem;
+  border-radius: 2px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.3s;
+
+  &:hover {
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+  }
+
+  .venue {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 0.8rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.7;
+  }
+}
+
+.exhibition-type {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 0.8rem;
+
+  &[data-type="personale"] {
+    background: #f5efe6;
+    color: #a08050;
+  }
+
+  &[data-type="collettiva"] {
+    background: #e8eef5;
+    color: #5070a0;
+  }
+}
+
+@media (max-width: 600px) {
+  .timeline {
+    padding-left: 30px;
+
+    &::before {
+      left: 10px;
+    }
+  }
+
+  .timeline-year {
+    position: static;
+    text-align: left;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-item::before {
+    left: -24px;
+  }
+}

@@ -1,0 +1,118 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(250, 249, 247, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2a2a2a;
+  }
+
+  nav {
+    display: flex;
+    gap: 2rem;
+
+    a {
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #888;
+      transition: color 0.3s;
+      position: relative;
+
+      &:hover,
+      &.active {
+        color: #2a2a2a;
+      }
+
+      &.active::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #2a2a2a;
+      }
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+
+    span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: #2a2a2a;
+      transition: all 0.3s;
+    }
+
+    &.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    &.open span:nth-child(2) { opacity: 0; }
+    &.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+  }
+}
+
+main {
+  margin-top: 72px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #aaa;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    .menu-toggle {
+      display: flex;
+    }
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(250, 249, 247, 0.98);
+      backdrop-filter: blur(10px);
+      flex-direction: column;
+      padding: 1.5rem 2rem;
+      gap: 1.2rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+      &.open {
+        display: flex;
+      }
+    }
+  }
+}
