@@ -1,0 +1,24 @@
+<section class="page-header">
+  <h1>Eventi</h1>
+  <p>Tutti gli eventi in programma</p>
+</section>
+
+<section class="eventi-section">
+  <div class="container">
+    <div class="eventi-list">
+      @for (evento of eventi; track evento.titolo) {
+        <article class="evento-card">
+          <div class="evento-date">
+            <span class="date-text">{{ evento.data }}</span>
+            <span class="badge" [class]="getTipoClass(evento.tipo)">{{ getTipoLabel(evento.tipo) }}</span>
+          </div>
+          <div class="evento-info">
+            <h3>{{ evento.titolo }}</h3>
+            <p class="evento-desc">{{ evento.descrizione }}</p>
+            <p class="evento-luogo">📍 {{ evento.luogo }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,118 @@
+.page-header {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: #fff;
+  text-align: center;
+  padding: 5rem 2rem 4rem;
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+  }
+}
+
+.eventi-section {
+  padding: 4rem 2rem;
+
+  .eventi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+.evento-card {
+  display: flex;
+  gap: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+
+  &:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .evento-date {
+    flex-shrink: 0;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .date-text {
+      font-weight: 600;
+      color: #1a1a2e;
+      font-size: 0.95rem;
+    }
+  }
+
+  .evento-info {
+    h3 {
+      font-size: 1.3rem;
+      color: #1a1a2e;
+      margin-bottom: 0.5rem;
+    }
+
+    .evento-desc {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .evento-luogo {
+      font-size: 0.85rem;
+      color: #888;
+    }
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: fit-content;
+}
+
+.badge-torneo {
+  background: #e8f5e9;
+  color: #2d6a4f;
+}
+
+.badge-evento {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.badge-conferenza {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+@media (max-width: 768px) {
+  .evento-card {
+    flex-direction: column;
+    gap: 1rem;
+
+    .evento-date {
+      flex-direction: row;
+      align-items: center;
+      min-width: auto;
+    }
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+}

@@ -4,54 +4,65 @@
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(250, 249, 247, 0.95);
+  background: rgba(26, 26, 46, 0.97);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 2px solid #2d6a4f;
 
   .header-inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 1.2rem 2rem;
+    padding: 0.8rem 2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
   .site-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
-    font-weight: 300;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    .logo-icon {
+      font-size: 1.8rem;
+      color: #d4a843;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
   }
 
   nav {
     display: flex;
-    gap: 2rem;
+    gap: 1.5rem;
 
     a {
-      font-size: 0.85rem;
-      font-weight: 400;
-      letter-spacing: 0.06em;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #888;
+      color: rgba(255, 255, 255, 0.7);
       transition: color 0.3s;
       position: relative;
+      padding: 0.3rem 0;
 
       &:hover,
       &.active {
-        color: #2a2a2a;
+        color: #d4a843;
       }
 
       &.active::after {
         content: '';
         position: absolute;
-        bottom: -4px;
+        bottom: -2px;
         left: 0;
         right: 0;
-        height: 1px;
-        background: #2a2a2a;
+        height: 2px;
+        background: #d4a843;
       }
     }
   }
@@ -68,8 +79,8 @@
     span {
       display: block;
       width: 24px;
-      height: 1.5px;
-      background: #2a2a2a;
+      height: 2px;
+      background: #fff;
       transition: all 0.3s;
     }
 
@@ -80,15 +91,79 @@
 }
 
 main {
-  margin-top: 72px;
+  margin-top: 64px;
 }
 
 .site-footer {
-  text-align: center;
+  background: #1a1a2e;
+  color: rgba(255, 255, 255, 0.7);
   padding: 3rem 2rem;
-  color: #aaa;
-  font-size: 0.85rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    .footer-logo {
+      font-size: 2rem;
+      color: #d4a843;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 0.3rem;
+    }
+
+    .footer-desc {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 0.2rem;
+    }
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+      transition: color 0.3s;
+
+      &:hover {
+        color: #d4a843;
+      }
+    }
+  }
+
+  .footer-copy {
+    width: 100%;
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    nav {
+      gap: 1rem;
+
+      a {
+        font-size: 0.75rem;
+      }
+    }
+  }
 }
 
 @media (max-width: 768px) {
@@ -103,16 +178,26 @@ main {
       top: 100%;
       left: 0;
       right: 0;
-      background: rgba(250, 249, 247, 0.98);
+      background: rgba(26, 26, 46, 0.98);
       backdrop-filter: blur(10px);
       flex-direction: column;
       padding: 1.5rem 2rem;
       gap: 1.2rem;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 2px solid #2d6a4f;
 
       &.open {
         display: flex;
       }
     }
+  }
+
+  .site-footer .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .site-footer .footer-links {
+    flex-direction: column;
+    gap: 0.8rem;
   }
 }

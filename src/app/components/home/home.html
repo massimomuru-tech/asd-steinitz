@@ -1,47 +1,66 @@
 <section class="hero">
+  <div class="hero-overlay"></div>
   <div class="hero-content">
-    <h1 class="hero-title">Marta Mancini</h1>
-    <p class="hero-subtitle">Artista Visiva</p>
-    <p class="hero-tagline">Roma, 1981</p>
-    <a routerLink="/opere" class="hero-cta">Scopri le Opere</a>
+    <span class="hero-icon">♔</span>
+    <h1 class="hero-title">ASD Steinitz Roma</h1>
+    <p class="hero-subtitle">Associazione Sportiva Dilettantistica di Scacchi</p>
+    <p class="hero-tagline">Dal cuore di Roma, la passione per gli scacchi</p>
+    <div class="hero-actions">
+      <a routerLink="/iscrizioni" class="btn-primary">Iscriviti Ora</a>
+      <a routerLink="/tornei" class="btn-outline-light">Prossimi Tornei</a>
+    </div>
   </div>
 </section>
 
-<section class="intro">
-  <div class="intro-inner">
-    <p class="intro-text">
-      L'arte di Marta Mancini si muove tra astrazione e figurazione, esplorando
-      la memoria, il paesaggio interiore e le stratificazioni del tempo.
-      Attraverso pittura, installazione e disegno, la sua ricerca indaga
-      il rapporto tra visibile e invisibile, tra presenza e assenza.
-    </p>
-    <a routerLink="/biografia" class="text-link">Leggi la biografia →</a>
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">♟</span>
+        <h3>Corsi per Tutti</h3>
+        <p>Dai principianti agli agonisti, corsi e lezioni per ogni livello di gioco.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">♜</span>
+        <h3>Tornei Regolari</h3>
+        <p>Tornei sociali, federali e lampo organizzati durante tutto l'anno.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">♞</span>
+        <h3>Comunità Attiva</h3>
+        <p>Un ambiente accogliente dove condividere la passione per gli scacchi.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">♝</span>
+        <h3>Archivio Partite</h3>
+        <p>Studia le partite commentate dei nostri maestri con la scacchiera interattiva.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="featured">
-  <h2 class="section-title">Opere Recenti</h2>
-  <div class="featured-grid">
-    <div class="featured-item">
-      <div class="placeholder-img" style="background: linear-gradient(135deg, #e8ddd0, #d4c4a8);">
-        <span>Opera I</span>
-      </div>
-      <p class="caption">Senza titolo #12 — 2024, olio su tela</p>
-    </div>
-    <div class="featured-item">
-      <div class="placeholder-img" style="background: linear-gradient(135deg, #d0d8e8, #a8b4c4);">
-        <span>Opera II</span>
-      </div>
-      <p class="caption">Paesaggio interiore — 2023, tecnica mista</p>
-    </div>
-    <div class="featured-item">
-      <div class="placeholder-img" style="background: linear-gradient(135deg, #e0d0d0, #c4a8a8);">
-        <span>Opera III</span>
-      </div>
-      <p class="caption">Stratificazione — 2023, acrilico su carta</p>
+<section class="news-section">
+  <div class="container">
+    <h2 class="section-title">Ultime Notizie</h2>
+    <p class="section-subtitle">Resta aggiornato sulle attività del circolo</p>
+    <div class="news-grid">
+      @for (item of news; track item.title) {
+        <article class="news-card">
+          <span class="news-date">{{ item.date }}</span>
+          <h3 class="news-title">{{ item.title }}</h3>
+          <p class="news-excerpt">{{ item.excerpt }}</p>
+        </article>
+      }
     </div>
   </div>
-  <div class="center-link">
-    <a routerLink="/opere" class="text-link">Tutte le opere →</a>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Vuoi iniziare a giocare?</h2>
+      <p>Unisciti alla nostra associazione e scopri il mondo degli scacchi. Prima lezione gratuita!</p>
+      <a routerLink="/iscrizioni" class="btn-primary">Scopri Come Iscriverti</a>
+    </div>
   </div>
 </section>

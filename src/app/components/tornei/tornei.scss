@@ -1,0 +1,167 @@
+.page-header {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: #fff;
+  text-align: center;
+  padding: 5rem 2rem 4rem;
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+  }
+}
+
+.tornei-section {
+  padding: 4rem 2rem;
+}
+
+.tornei-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.torneo-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  position: relative;
+
+  &.active {
+    border: 2px solid #2d6a4f;
+  }
+
+  .torneo-badge {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    background: #e8f5e9;
+    color: #2d6a4f;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    color: #1a1a2e;
+    margin-bottom: 1.5rem;
+  }
+
+  .torneo-details {
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f0f0f0;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .detail-label {
+        font-size: 0.85rem;
+        color: #666;
+      }
+
+      .detail-value {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1a1a2e;
+      }
+    }
+  }
+
+  .progress-bar {
+    margin-top: 1.2rem;
+    height: 6px;
+    background: #f0f0f0;
+    border-radius: 3px;
+    overflow: hidden;
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2d6a4f, #52b788);
+      border-radius: 3px;
+      transition: width 0.5s;
+    }
+  }
+}
+
+.past-tornei {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.past-torneo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s;
+
+  &:hover {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .past-info {
+    h4 {
+      font-size: 1.05rem;
+      color: #1a1a2e;
+      margin-bottom: 0.2rem;
+    }
+
+    .past-date {
+      font-size: 0.8rem;
+      color: #999;
+    }
+  }
+
+  .past-results {
+    text-align: right;
+
+    .winner {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1a1a2e;
+      margin-bottom: 0.2rem;
+    }
+
+    .participants {
+      font-size: 0.8rem;
+      color: #999;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .tornei-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .past-torneo-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.8rem;
+
+    .past-results {
+      text-align: center;
+    }
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+}

@@ -1,15 +1,20 @@
 <header class="site-header">
   <div class="header-inner">
-    <a routerLink="/" class="site-logo">Marta Mancini</a>
+    <a routerLink="/" class="site-logo">
+      <span class="logo-icon">♔</span>
+      <span class="logo-text">ASD Steinitz Roma</span>
+    </a>
     <button class="menu-toggle" (click)="menuOpen = !menuOpen" [class.open]="menuOpen">
       <span></span><span></span><span></span>
     </button>
     <nav [class.open]="menuOpen" (click)="menuOpen = false">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
-      <a routerLink="/biografia" routerLinkActive="active">Biografia</a>
-      <a routerLink="/opere" routerLinkActive="active">Opere</a>
-      <a routerLink="/mostre" routerLinkActive="active">Mostre</a>
+      <a routerLink="/dove-siamo" routerLinkActive="active">Dove Siamo</a>
       <a routerLink="/contatti" routerLinkActive="active">Contatti</a>
+      <a routerLink="/eventi" routerLinkActive="active">Eventi</a>
+      <a routerLink="/archivio" routerLinkActive="active">Archivio</a>
+      <a routerLink="/tornei" routerLinkActive="active">Tornei</a>
+      <a routerLink="/iscrizioni" routerLinkActive="active">Iscrizioni</a>
     </nav>
   </div>
 </header>
@@ -19,5 +24,19 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; 2026 Marta Mancini. Tutti i diritti riservati.</p>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">♔</span>
+      <p class="footer-name">ASD Steinitz Roma</p>
+      <p class="footer-desc">Associazione Sportiva Dilettantistica di Scacchi</p>
+    </div>
+    <div class="footer-links">
+      <a routerLink="/dove-siamo">Dove Siamo</a>
+      <a routerLink="/contatti">Contatti</a>
+      <a routerLink="/iscrizioni">Iscrizioni</a>
+    </div>
+    <div class="footer-copy">
+      <p>&copy; 2026 ASD Steinitz Roma. Tutti i diritti riservati.</p>
+    </div>
+  </div>
 </footer>

@@ -1,0 +1,68 @@
+<div class="games-page">
+  <h2>Partite su Lichess</h2>
+
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="username"
+      placeholder="Inserisci username Lichess..."
+      (keyup.enter)="searchGames()"
+    />
+    <button (click)="searchGames()" [disabled]="loading()">
+      {{ loading() ? 'Caricamento...' : 'Cerca Partite' }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Caricamento partite...</p>
+    </div>
+  }
+
+  @if (games().length > 0) {
+    <p class="results-info">{{ games().length }} partite trovate per <strong>{{ searchedUser() }}</strong></p>
+    <div class="games-list">
+      @for (game of games(); track game.id) {
+        <div class="game-card">
+          <div class="game-header">
+            <span class="speed">{{ getSpeedIcon(game.speed) }} {{ game.speed }}</span>
+            <span class="date">{{ formatDate(game.createdAt) }}</span>
+          </div>
+          <div class="game-players">
+            <div class="player white">
+              <span class="piece">♔</span>
+              <span class="name">{{ game.players.white.user?.name || 'Anonimo' }}</span>
+              @if (game.players.white.rating) {
+                <span class="rating">({{ game.players.white.rating }})</span>
+              }
+            </div>
+            <span class="vs">vs</span>
+            <div class="player black">
+              <span class="piece">♚</span>
+              <span class="name">{{ game.players.black.user?.name || 'Anonimo' }}</span>
+              @if (game.players.black.rating) {
+                <span class="rating">({{ game.players.black.rating }})</span>
+              }
+            </div>
+          </div>
+          <div class="game-footer">
+            <span class="result" [class]="getResultClass(game)">{{ getResultLabel(game) }}</span>
+            @if (game.opening) {
+              <span class="opening">{{ game.opening.name }}</span>
+            }
+            <a [routerLink]="['/game', game.id]" class="view-btn">Analizza</a>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!loading() && games().length === 0 && searchedUser()) {
+    <p class="no-results">Nessuna partita trovata per "{{ searchedUser() }}".</p>
+  }
+</div>

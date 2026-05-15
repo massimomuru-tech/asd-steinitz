@@ -1,0 +1,145 @@
+.events-hero {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #ccc;
+  }
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.event-card {
+  display: flex;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  min-width: 100px;
+  background: #1a1a2e;
+  color: #fff;
+
+  .day {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .month {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: #e0c097;
+    font-weight: 600;
+  }
+
+  .year {
+    font-size: 0.85rem;
+    color: #888;
+  }
+}
+
+.event-details {
+  padding: 1.5rem;
+  flex: 1;
+
+  h3 {
+    font-size: 1.3rem;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.event-type-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+
+  &[data-type="torneo"] {
+    background: #fff3cd;
+    color: #856404;
+  }
+
+  &[data-type="lezione"] {
+    background: #d1ecf1;
+    color: #0c5460;
+  }
+
+  &[data-type="incontro"] {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  &[data-type="simultanea"] {
+    background: #e2d5f1;
+    color: #4a2078;
+  }
+}
+
+.event-location {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.event-description {
+  color: #555;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .event-card {
+    flex-direction: column;
+  }
+
+  .event-date {
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 1rem;
+    min-width: auto;
+  }
+}
+
+.events-loading,
+.events-error,
+.events-empty {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.events-error {
+  color: #c0392b;
+}

@@ -1,0 +1,44 @@
+<section class="events-hero">
+  <h1>📅 Eventi</h1>
+  <p>Scopri i prossimi appuntamenti dell'ASD Steinitz Roma</p>
+</section>
+
+@if (loading) {
+  <div class="events-loading">
+    <p>Caricamento eventi...</p>
+  </div>
+}
+
+@if (error) {
+  <div class="events-error">
+    <p>⚠️ Impossibile caricare gli eventi. Riprova più tardi.</p>
+  </div>
+}
+
+@if (!loading && !error && events.length === 0) {
+  <div class="events-empty">
+    <p>Nessun evento in programma al momento.</p>
+  </div>
+}
+
+@if (!loading && !error && events.length > 0) {
+  <section class="events-list">
+    @for (event of events; track event.title) {
+      <div class="event-card" [attr.data-type]="event.type">
+        <div class="event-date">
+          <span class="day">{{ event.date | date:'dd' }}</span>
+          <span class="month">{{ event.date | date:'MMM' }}</span>
+          <span class="year">{{ event.date | date:'yyyy' }}</span>
+        </div>
+        <div class="event-details">
+          <div class="event-type-badge" [attr.data-type]="event.type">
+            {{ getTypeIcon(event.type) }} {{ getTypeLabel(event.type) }}
+          </div>
+          <h3>{{ event.title }}</h3>
+          <p class="event-location">📍 {{ event.location }}</p>
+          <p class="event-description">{{ event.description }}</p>
+        </div>
+      </div>
+    }
+  </section>
+}

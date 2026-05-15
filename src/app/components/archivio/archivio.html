@@ -1,0 +1,116 @@
+<section class="page-header">
+  <h1>Archivio Partite</h1>
+  <p>Studia le partite dei nostri giocatori con la scacchiera interattiva</p>
+</section>
+
+<section class="archivio-section">
+  <div class="container">
+    @if (studyLoading) {
+      <div class="loading-study">
+        <div class="spinner"></div>
+        <p>Caricamento partite dallo studio Lichess...</p>
+      </div>
+    }
+    @if (!selectedPartita) {
+      <div class="partite-grid">
+        @for (partita of partite; track partita.id) {
+          <article class="partita-card" (click)="selectPartita(partita)">
+            <div class="partita-header">
+              <span class="partita-evento">{{ partita.evento }}</span>
+              <span class="partita-data">{{ partita.data }}</span>
+            </div>
+            <div class="partita-players">
+              <span class="player white-player">⬜ {{ partita.bianco }}</span>
+              <span class="vs">vs</span>
+              <span class="player black-player">⬛ {{ partita.nero }}</span>
+            </div>
+            <div class="partita-result">
+              <span class="result-badge">{{ partita.risultato }}</span>
+              @if (partita.lichessUrl) {
+                <span class="lichess-badge">♞ Lichess</span>
+              }
+            </div>
+            <p class="play-hint">Clicca per riprodurre →</p>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="board-view">
+        <button class="back-btn" (click)="closeBoard()">← Torna all'archivio</button>
+
+        <div class="game-header">
+          <h2>{{ selectedPartita.bianco }} vs {{ selectedPartita.nero }}</h2>
+          <p>{{ selectedPartita.evento }} — {{ selectedPartita.data }} — {{ selectedPartita.risultato }}</p>
+          @if (selectedPartita.lichessUrl) {
+            <a [href]="selectedPartita.lichessUrl" target="_blank" class="lichess-link">Apri su Lichess ↗</a>
+          }
+        </div>
+
+        <div class="board-layout">
+          <div class="chessboard-container">
+            <div class="chessboard">
+              @for (row of board; track $index; let r = $index) {
+                @for (cell of row; track $index; let c = $index) {
+                  <div
+                    class="square"
+                    [class.light]="isLightSquare(r, c)"
+                    [class.dark]="!isLightSquare(r, c)">
+                    @if (c === 0) {
+                      <span class="rank-label">{{ ranks[r] }}</span>
+                    }
+                    @if (r === 7) {
+                      <span class="file-label">{{ files[c] }}</span>
+                    }
+                    @if (cell) {
+                      <span class="piece">{{ getPieceSymbol(cell) }}</span>
+                    }
+                  </div>
+                }
+              }
+            </div>
+
+            <div class="board-controls">
+              <button (click)="firstMove()" title="Prima mossa">⏮</button>
+              <button (click)="prevMove()" title="Mossa precedente">◀</button>
+              <button (click)="toggleAutoPlay()" [title]="isPlaying ? 'Pausa' : 'Riproduci'">
+                {{ isPlaying ? '⏸' : '▶' }}
+              </button>
+              <button (click)="nextMove()" title="Mossa successiva">▶</button>
+              <button (click)="lastMove()" title="Ultima mossa">⏭</button>
+            </div>
+
+            <p class="move-counter">
+              Mossa {{ currentMoveIndex }} / {{ positions.length - 1 }}
+            </p>
+          </div>
+
+          <div class="moves-panel">
+            <h3>Mosse</h3>
+            <div class="moves-list">
+              @for (move of getMoveDisplay(); track move.moveNumber) {
+                <div class="move-row">
+                  <span class="move-number">{{ move.moveNumber }}.</span>
+                  <span
+                    class="move-text"
+                    [class.active]="isMoveActive((move.moveNumber - 1) * 2)"
+                    (click)="goToMove((move.moveNumber - 1) * 2)">
+                    {{ move.white }}
+                  </span>
+                  @if (move.black) {
+                    <span
+                      class="move-text"
+                      [class.active]="isMoveActive((move.moveNumber - 1) * 2 + 1)"
+                      (click)="goToMove((move.moveNumber - 1) * 2 + 1)">
+                      {{ move.black }}
+                    </span>
+                  }
+                </div>
+              }
+              <div class="game-result">{{ selectedPartita.risultato }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

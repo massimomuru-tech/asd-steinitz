@@ -1,0 +1,95 @@
+<div class="game-viewer-page">
+  <a routerLink="/games" class="back-link">← Torna alle partite</a>
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Caricamento partita...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-message">{{ error() }}</div>
+  }
+
+  @if (game(); as g) {
+    <div class="game-info-header">
+      <h2>
+        {{ g.players.white.user?.name || 'Anonimo' }}
+        <span class="vs">vs</span>
+        {{ g.players.black.user?.name || 'Anonimo' }}
+      </h2>
+      @if (g.opening) {
+        <p class="opening">{{ g.opening.name }}</p>
+      }
+    </div>
+
+    <div class="viewer-container">
+      <div class="board-section">
+        <div class="board">
+          @for (row of board(); track $index; let rowIdx = $index) {
+            <div class="board-row">
+              @for (cell of row; track $index; let colIdx = $index) {
+                <div class="square" [class.light]="isLightSquare(rowIdx, colIdx)" [class.dark]="!isLightSquare(rowIdx, colIdx)">
+                  @if (cell) {
+                    <span class="piece">{{ getPieceUnicode(cell) }}</span>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="controls">
+          <button (click)="goToStart()" title="Inizio">⏮</button>
+          <button (click)="prevMove()" title="Mossa precedente">◀</button>
+          <button (click)="nextMove()" title="Mossa successiva">▶</button>
+          <button (click)="goToEnd()" title="Fine">⏭</button>
+          <button (click)="openOnLichess()" class="lichess-btn" title="Apri su Lichess">
+            Apri su Lichess ↗
+          </button>
+        </div>
+
+        <p class="current-move">{{ currentMoveDisplay() }}</p>
+      </div>
+
+      <div class="moves-section">
+        <h3>Mosse</h3>
+        <div class="moves-list">
+          @for (move of getMovesList(); track move.num) {
+            <div class="move-row">
+              <span class="move-num">{{ move.num }}.</span>
+              <span class="move white-move"
+                [class.active]="currentMoveIndex() === (move.num - 1) * 2">
+                {{ move.white }}
+              </span>
+              @if (move.black) {
+                <span class="move black-move"
+                  [class.active]="currentMoveIndex() === (move.num - 1) * 2 + 1">
+                  {{ move.black }}
+                </span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="game-details">
+      <div class="detail">
+        <strong>Cadenza:</strong> {{ g.speed }}
+      </div>
+      <div class="detail">
+        <strong>Variante:</strong> {{ g.variant }}
+      </div>
+      <div class="detail">
+        <strong>Stato:</strong> {{ g.status }}
+      </div>
+      @if (g.winner) {
+        <div class="detail">
+          <strong>Vincitore:</strong> {{ g.winner === 'white' ? (g.players.white.user?.name || 'Bianco') : (g.players.black.user?.name || 'Nero') }}
+        </div>
+      }
+    </div>
+  }
+</div>

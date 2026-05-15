@@ -1,0 +1,362 @@
+.page-header {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: #fff;
+  text-align: center;
+  padding: 5rem 2rem 4rem;
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+  }
+}
+
+.archivio-section {
+  padding: 4rem 2rem;
+}
+
+.partite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.partita-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .partita-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+    .partita-evento {
+      font-size: 0.8rem;
+      color: #2d6a4f;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .partita-data {
+      font-size: 0.8rem;
+      color: #999;
+    }
+  }
+
+  .partita-players {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+
+    .player {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1a1a2e;
+    }
+
+    .vs {
+      font-size: 0.8rem;
+      color: #999;
+      font-style: italic;
+    }
+  }
+
+  .partita-result {
+    margin-bottom: 0.8rem;
+
+    .result-badge {
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      background: #f0f0f0;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1a1a2e;
+    }
+  }
+
+  .play-hint {
+    font-size: 0.85rem;
+    color: #2d6a4f;
+    font-weight: 500;
+  }
+}
+
+.lichess-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: #629924;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: 0.5rem;
+}
+
+.loading-study {
+  text-align: center;
+  padding: 2rem;
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #eee;
+    border-top-color: #1a1a2e;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 0.8rem;
+  }
+
+  p {
+    color: #666;
+    font-size: 0.9rem;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Board view
+.back-btn {
+  background: none;
+  border: none;
+  color: #2d6a4f;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  padding: 0;
+
+  &:hover {
+    color: #1b4332;
+  }
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h2 {
+    font-size: 1.6rem;
+    color: #1a1a2e;
+    margin-bottom: 0.3rem;
+  }
+
+  p {
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  .lichess-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: #629924;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    &:hover {
+      background: #4a7a1b;
+    }
+  }
+}
+
+.board-layout {
+  display: grid;
+  grid-template-columns: auto 280px;
+  gap: 2rem;
+  justify-content: center;
+  align-items: start;
+}
+
+.chessboard-container {
+  text-align: center;
+}
+
+.chessboard {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(480px, 90vw);
+  height: min(480px, 90vw);
+  border: 3px solid #1a1a2e;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+
+  &.light {
+    background: #f0d9b5;
+  }
+
+  &.dark {
+    background: #b58863;
+  }
+
+  .piece {
+    font-size: min(3.2rem, 9vw);
+    line-height: 1;
+    user-select: none;
+    filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.3));
+  }
+
+  .rank-label {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.4);
+  }
+
+  .file-label {
+    position: absolute;
+    bottom: 2px;
+    right: 3px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.4);
+  }
+}
+
+.board-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+
+  button {
+    width: 48px;
+    height: 40px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: #1a1a2e;
+      color: #fff;
+      border-color: #1a1a2e;
+    }
+  }
+}
+
+.move-counter {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.moves-panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  max-height: 520px;
+  display: flex;
+  flex-direction: column;
+
+  h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #1a1a2e;
+  }
+
+  .moves-list {
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .move-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+    align-items: center;
+
+    .move-number {
+      color: #999;
+      font-size: 0.8rem;
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .move-text {
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+
+      &:hover {
+        background: #e8e8e8;
+      }
+
+      &.active {
+        background: #2d6a4f;
+        color: #fff;
+      }
+    }
+  }
+
+  .game-result {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.8rem 0;
+    color: #1a1a2e;
+    border-top: 1px solid #eee;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .board-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .moves-panel {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .partite-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+}

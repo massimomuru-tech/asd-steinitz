@@ -1,0 +1,63 @@
+<section class="page-header">
+  <h1>Tornei</h1>
+  <p>Tornei organizzati dal circolo ASD Steinitz Roma</p>
+</section>
+
+<section class="tornei-section">
+  <div class="container">
+    <h2 class="section-title">Tornei in Corso</h2>
+    <p class="section-subtitle">Iscriviti ai prossimi tornei</p>
+
+    <div class="tornei-grid">
+      @for (torneo of torneiAttivi; track torneo.nome) {
+        <div class="torneo-card active">
+          <div class="torneo-badge">{{ torneo.stato }}</div>
+          <h3>{{ torneo.nome }}</h3>
+          <div class="torneo-details">
+            <div class="detail-row">
+              <span class="detail-label">📅 Date</span>
+              <span class="detail-value">{{ torneo.date }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">🔄 Turni</span>
+              <span class="detail-value">{{ torneo.turni }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">⏱ Cadenza</span>
+              <span class="detail-value">{{ torneo.cadenza }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">🏆 Tipo</span>
+              <span class="detail-value">{{ torneo.tipo }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">👥 Iscritti</span>
+              <span class="detail-value">{{ torneo.iscritti }} / {{ torneo.posti }}</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="(torneo.iscritti / torneo.posti) * 100"></div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <h2 class="section-title" style="margin-top: 4rem;">Tornei Conclusi</h2>
+    <p class="section-subtitle">Risultati dei tornei passati</p>
+
+    <div class="past-tornei">
+      @for (torneo of torneiPassati; track torneo.nome) {
+        <div class="past-torneo-row">
+          <div class="past-info">
+            <h4>{{ torneo.nome }}</h4>
+            <span class="past-date">{{ torneo.date }}</span>
+          </div>
+          <div class="past-results">
+            <span class="winner">🏆 {{ torneo.vincitore }}</span>
+            <span class="participants">{{ torneo.partecipanti }} partecipanti</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

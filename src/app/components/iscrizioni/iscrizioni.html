@@ -1,0 +1,104 @@
+<section class="page-header">
+  <h1>Iscrizioni</h1>
+  <p>Entra a far parte della famiglia Steinitz Roma</p>
+</section>
+
+<section class="piani-section">
+  <div class="container">
+    <h2 class="section-title">Piani di Iscrizione</h2>
+    <p class="section-subtitle">Scegli il piano più adatto a te</p>
+
+    <div class="piani-grid">
+      @for (piano of piani; track piano.nome) {
+        <div class="piano-card" [class.popular]="piano.popular">
+          @if (piano.popular) {
+            <span class="popular-badge">Più Scelto</span>
+          }
+          <h3>{{ piano.nome }}</h3>
+          <p class="piano-prezzo">{{ piano.prezzo }}</p>
+          <ul class="piano-features">
+            @for (feature of piano.features; track feature) {
+              <li>✓ {{ feature }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="container">
+    <h2 class="section-title">Modulo di Iscrizione</h2>
+    <p class="section-subtitle">Compila il modulo per richiedere l'iscrizione</p>
+
+    @if (!submitted) {
+      <form (ngSubmit)="onSubmit()" class="iscrizione-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" [(ngModel)]="form.nome" name="nome" required placeholder="Il tuo nome">
+          </div>
+          <div class="form-group">
+            <label for="cognome">Cognome *</label>
+            <input type="text" id="cognome" [(ngModel)]="form.cognome" name="cognome" required placeholder="Il tuo cognome">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" [(ngModel)]="form.email" name="email" required placeholder="La tua email">
+          </div>
+          <div class="form-group">
+            <label for="telefono">Telefono</label>
+            <input type="tel" id="telefono" [(ngModel)]="form.telefono" name="telefono" placeholder="Il tuo numero">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dataNascita">Data di Nascita *</label>
+            <input type="date" id="dataNascita" [(ngModel)]="form.dataNascita" name="dataNascita" required>
+          </div>
+          <div class="form-group">
+            <label for="codiceFiscale">Codice Fiscale *</label>
+            <input type="text" id="codiceFiscale" [(ngModel)]="form.codiceFiscale" name="codiceFiscale" required placeholder="Il tuo codice fiscale">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="livello">Livello di Gioco</label>
+            <select id="livello" [(ngModel)]="form.livello" name="livello">
+              <option value="">Seleziona...</option>
+              <option value="principiante">Principiante</option>
+              <option value="intermedio">Intermedio</option>
+              <option value="avanzato">Avanzato</option>
+              <option value="agonista">Agonista (con Elo FIDE)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="eloFide">Elo FIDE (se disponibile)</label>
+            <input type="number" id="eloFide" [(ngModel)]="form.eloFide" name="eloFide" placeholder="Es. 1800">
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="messaggio">Note aggiuntive</label>
+          <textarea id="messaggio" [(ngModel)]="form.messaggio" name="messaggio" rows="4" placeholder="Eventuali note o richieste..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Invia Richiesta di Iscrizione</button>
+        </div>
+      </form>
+    } @else {
+      <div class="success-message">
+        <span class="success-icon">✅</span>
+        <h2>Richiesta Inviata!</h2>
+        <p>Grazie per la tua richiesta di iscrizione. Ti contatteremo entro 48 ore per confermare l'iscrizione e fornirti i dettagli per il pagamento.</p>
+      </div>
+    }
+  </div>
+</section>
